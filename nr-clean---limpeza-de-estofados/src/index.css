@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+:root {
+  --brand-sky: #0ea5e9; /* sky-500 */
+  --brand-deep: #082f49; /* sky-950 */
+  --brand-surface: #f0f9ff; /* sky-50 */
+}
+
+body {
+  @apply font-sans text-sky-950 bg-white;
+}
+
+.high-density-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  min-height: calc(100vh - 80px - 48px);
+}
+
+@media (max-width: 1024px) {
+  .high-density-grid {
+    display: block;
+    min-height: auto;
+  }
+}
